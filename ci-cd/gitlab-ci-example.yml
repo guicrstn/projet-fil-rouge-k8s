@@ -1,0 +1,39 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  DOCKER_DRIVER: overlay2
+
+# Exemple : build des images Docker
+build_images:
+  stage: build
+  image: docker:24
+  services:
+    - docker:24-dind
+  script:
+    - echo "Build des images Docker"
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+    - docker build -t "$CI_REGISTRY_IMAGE/site1:latest" docker/site1
+    - docker build -t "$CI_REGISTRY_IMAGE/site2:latest" docker/site2
+    - docker push "$CI_REGISTRY_IMAGE/site1:latest"
+    - docker push "$CI_REGISTRY_IMAGE/site2:latest"
+
+# Exemple : déploiement sur Kubernetes
+deploy_to_k8s:
+  stage: deploy
+  image:
+    name: bitnami/kubectl:latest
+    entrypoint: [""]
+  script:
+    - echo "$KUBECONFIG_CONTENT" | base64 -d > kubeconfig
+    - export KUBECONFIG=$PWD/kubeconfig
+    - echo "Déploiement sur Kubernetes"
+    - kubectl apply -f k8s/namespace.yaml
+    - kubectl apply -f k8s/site1-deployment.yaml
+    - kubectl apply -f k8s/site1-service.yaml
+    - kubectl apply -f k8s/site2-deployment.yaml
+    - kubectl apply -f k8s/site2-service.yaml
+    - kubectl apply -f k8s/ingress.yaml
+  only:
+    - main

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Site 1 - Plateforme Kubernetes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #0f172a;
+            color: #e5e7eb;
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            background: #020617;
+            border-radius: 1.5rem;
+            padding: 2.5rem 2rem;
+            max-width: 600px;
+            box-shadow: 0 25px 50px -12px rgba(15,23,42,0.8);
+            border: 1px solid rgba(148,163,184,0.3);
+        }
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #e5e7eb;
+        }
+        h2 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 0;
+            color: #9ca3af;
+        }
+        p {
+            line-height: 1.6;
+            color: #d1d5db;
+        }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(56,189,248,0.1);
+            color: #7dd3fc;
+            margin-bottom: 1rem;
+        }
+        .badge-dot {
+            width: 0.45rem;
+            height: 0.45rem;
+            border-radius: 999px;
+            background: #22c55e;
+        }
+        .tags {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.5);
+            color: #e5e7eb;
+        }
+        .footer {
+            margin-top: 1.5rem;
+            font-size: 0.75rem;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="pill">
+        <span class="badge-dot"></span>
+        Site 1 déployé sur Kubernetes
+    </div>
+    <h1>Plateforme d’hébergement de sites web</h1>
+    <h2>Projet fil rouge – Docker & Kubernetes</h2>
+    <p>
+        Ce site statique est servi par Nginx dans un conteneur Docker et déployé sur un
+        cluster Kubernetes. Il fait partie d’une plateforme d’hébergement multi-sites
+        permettant de démontrer l’industrialisation des déploiements web.
+    </p>
+    <div class="tags">
+        <span class="tag">Nginx</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">Ingress</span>
+        <span class="tag">HTTPS Ready</span>
+    </div>
+    <div class="footer">
+        Exemple pédagogique – adapter le contenu pour votre propre contexte (nom d’entreprise, logo, etc.).
+    </div>
+</div>
+</body>
+</html>

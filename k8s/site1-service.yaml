@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: site1-service
+  namespace: gc-platform
+spec:
+  type: ClusterIP
+  selector:
+    app: site1
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80

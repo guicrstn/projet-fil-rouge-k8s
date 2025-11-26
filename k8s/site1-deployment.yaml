@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: site1-deployment
+  namespace: gc-platform
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: site1
+  template:
+    metadata:
+      labels:
+        app: site1
+    spec:
+      containers:
+        - name: site1
+          image: YOUR_DOCKERHUB_USERNAME/site1:latest
+          ports:
+            - containerPort: 80

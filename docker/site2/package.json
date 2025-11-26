@@ -1,0 +1,12 @@
+{
+  "name": "site2-k8s-platform",
+  "version": "1.0.0",
+  "description": "Site dynamique Node.js (Express) pour démonstration de déploiement sur Kubernetes",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.0"
+  }
+}
